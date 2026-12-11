@@ -1,3 +1,13 @@
+## 0.7.2
+
+* iOS: the SDK no longer raises the system notification permission dialog. It
+  used to ask on its own as a session started — that is, the moment `setUser`
+  ran — so the dialog landed over whatever screen the app was on, and spent
+  the one request iOS allows per install on the SDK's timing. Asking is the
+  app's to do now, when it chooses; an app that never asks gets no Jivo
+  pushes on iOS. Android is unchanged: there the SDK only asks on its own
+  chat screen.
+
 ## 0.7.1
 
 * Swift Package Manager support on iOS, next to CocoaPods. Through SPM the

@@ -115,6 +115,11 @@ await Jivo.open(); // later, with no user
   APNs pushes are localized on the device.
 - APNs token, launch from a push and incoming pushes are handled by the
   plugin itself.
+- **The notification permission is never asked for by the SDK.** Left alone it
+  raises the system dialog the moment a session starts, on whatever screen the
+  app is showing; iOS gives an install one such dialog, so the app asks for it
+  itself, when it chooses. An app that never asks receives no Jivo pushes
+  on iOS.
 
 **Jivo side**
 

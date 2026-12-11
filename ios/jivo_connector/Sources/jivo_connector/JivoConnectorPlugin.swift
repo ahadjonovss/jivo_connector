@@ -25,6 +25,22 @@ public final class JivoConnectorPlugin: NSObject, FlutterPlugin {
             .setStreamHandler(UnreadStream())
         registrar.addApplicationDelegate(plugin)
         PinnedTitle.shared.install()
+
+        // The SDK asks for notification permission by itself, at session
+        // setup, unless it is told not to. That means the system dialog lands
+        // the moment `setUser` runs — whatever screen the app happens to be
+        // on, and whatever the app was about to say about notifications
+        // itself. On iOS the merchant gets one such dialog in the life of an
+        // install, so spending it on the SDK's timing is spending it badly.
+        //
+        // Never, then: permission is the app's question to ask, at the moment
+        // it chooses. An app that never asks gets no Jivo pushes on iOS — that
+        // is the price, and it is the app's to pay knowingly rather than the
+        // package's to pay for it.
+        //
+        // Set here rather than in `setup`, because the SDK reads it during
+        // session startup and `setup` is that startup.
+        Jivo.notifications.setPermissionAsking(at: .never)
     }
 
     public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
